@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>تمكين — TAMKIN Resume Engineering</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400;1,700&family=Tajawal:wght@300;400;500;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Josefin+Sans:wght@200;300;400;600&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --green:#1a3d2b;--green-mid:#2a5040;--green-light:#3a6650;
+  --cream:#f0ead8;--cream-dark:#e4dcc8;--cream-mid:#d8ceb4;
+  --white:#faf8f2;--gold:#c9a96e;
+  --bg:#1a3d2b;--surface:rgba(42,80,64,.5);
+  --text:#f0ead8;--text-muted:rgba(240,234,216,.55);
+  --border:rgba(240,234,216,.1);--border2:rgba(240,234,216,.06);
+  --nav-bg:rgba(26,61,43,.97);
+  --portfolio-bg:#f0ead8;--portfolio-text:#1a3d2b;--portfolio-card:#1a3d2b;
+}
+[data-theme="light"]{
+  --bg:#f0ead8;--surface:rgba(220,210,190,.6);
+  --text:#1a3d2b;--text-muted:rgba(26,61,43,.55);
+  --border:rgba(26,61,43,.12);--border2:rgba(26,61,43,.07);
+  --nav-bg:rgba(240,234,216,.97);
+  --portfolio-bg:#1a3d2b;--portfolio-text:#f0ead8;--portfolio-card:#f0ead8;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:'Tajawal',sans-serif;
+  background:var(--bg);color:var(--text);
+  overflow-x:hidden;cursor:none;
+  transition:background .5s,color .5s;
+}
+.cursor{position:fixed;width:8px;height:8px;background:var(--text);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:width .3s,height .3s,background .5s;}
+.cursor-ring{position:fixed;width:36px;height:36px;border:1px solid rgba(240,234,216,.35);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:all .15s;}
+[data-theme="light"] .cursor-ring{border-color:rgba(26,61,43,.28);}
+.sr{opacity:0;transform:translateY(34px);transition:opacity .78s cubic-bezier(.22,1,.36,1),transform .78s cubic-bezier(.22,1,.36,1);}
+.sr.d1{transition-delay:.1s;}.sr.d2{transition-delay:.2s;}.sr.d3{transition-delay:.32s;}
+.sr.visible{opacity:1;transform:none;}
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  padding:17px 56px;display:flex;align-items:center;justify-content:space-between;
+  background:var(--nav-bg);backdrop-filter:blur(18px) saturate(160%);
+  border-bottom:1px solid var(--border2);transition:background .5s,border-color .5s;
+}
+.nav-logo{text-decoration:none;display:flex;align-items:center;gap:10px;}
+.nav-logo-ar{font-family:'Amiri',serif;font-size:24px;font-weight:700;color:var(--text);transition:color .5s;}
+.nav-logo-en{font-family:'Josefin Sans',sans-serif;font-size:11px;font-weight:600;letter-spacing:.35em;color:var(--text);opacity:.38;transition:color .5s;}
+.nav-center{display:flex;gap:30px;list-style:none;}
+.nav-center a{font-family:'Tajawal',sans-serif;font-size:14px;font-weight:400;color:var(--text);opacity:.6;text-decoration:none;transition:opacity .3s;}
+.nav-center a:hover{opacity:1;}
+.nav-right{display:flex;align-items:center;gap:13px;}
+.theme-toggle{width:52px;height:28px;border-radius:14px;border:1px solid var(--border);background:var(--surface);position:relative;cursor:none;flex-shrink:0;transition:background .4s,border-color .4s;}
+.toggle-thumb{position:absolute;top:3px;width:20px;height:20px;border-radius:50%;background:var(--gold);display:flex;align-items:center;justify-content:center;font-size:11px;line-height:1;transition:transform .4s cubic-bezier(.34,1.56,.64,1);}
+[data-theme="dark"] .toggle-thumb{transform:translateX(3px);}
+[data-theme="light"] .toggle-thumb{transform:translateX(27px);}
+.nav-cta{font-family:'Tajawal',sans-serif;font-size:13px;font-weight:500;color:var(--bg);background:var(--text);padding:9px 22px;text-decoration:none;white-space:nowrap;transition:background .3s,color .3s,transform .2s;}
+.nav-cta:hover{background:var(--gold);color:var(--white);transform:translateY(-1px);}
+.hero{min-height:100vh;display:flex;flex-direction:column;align-items:flex-end;justify-content:center;padding:130px 56px 80px;position:relative;overflow:hidden;text-align:right;}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 70% 65% at -10% 50%,rgba(42,80,64,.55) 0%,transparent 70%),radial-gradient(ellipse 40% 40% at 110% 80%,rgba(201,169,110,.07) 0%,transparent 60%);pointer-events:none;}
+.hero-watermark{font-family:'Amiri',serif;font-size:clamp(90px,16vw,240px);font-weight:700;line-height:1;color:var(--text);opacity:.04;position:absolute;left:-10px;top:50%;transform:translateY(-50%);pointer-events:none;user-select:none;transition:opacity .5s;}
+.hero-eyebrow{font-family:'Josefin Sans',sans-serif;font-size:10px;letter-spacing:.42em;font-weight:300;color:var(--gold);text-transform:uppercase;margin-bottom:22px;opacity:0;animation:fadeUp .8s .15s forwards;}
+.hero-title-ar{font-family:'Amiri',serif;font-size:clamp(30px,5.2vw,74px);font-weight:700;line-height:1.38;color:var(--text);max-width:800px;margin-bottom:10px;opacity:0;animation:fadeUp .8s .3s forwards;}
+.hero-title-ar em{font-style:italic;color:var(--gold);}
+.hero-title-en{font-family:'Cormorant Garamond',serif;font-size:clamp(14px,1.8vw,25px);font-weight:300;font-style:italic;color:var(--text);opacity:.32;margin-bottom:26px;direction:ltr;text-align:right;animation:fadeUp .8s .42s forwards;}
+.hero-sub{font-family:'Tajawal',sans-serif;font-size:clamp(14px,1.5vw,17px);font-weight:300;line-height:2;color:var(--text-muted);max-width:560px;margin-bottom:46px;opacity:0;animation:fadeUp .8s .54s forwards;}
+.hero-actions{display:flex;gap:13px;align-items:center;flex-direction:row-reverse;opacity:0;animation:fadeUp .8s .68s forwards;}
+.hero-btn{font-family:'Tajawal',sans-serif;font-size:15px;font-weight:500;color:var(--bg);background:var(--text);padding:15px 40px;text-decoration:none;display:inline-block;position:relative;overflow:hidden;transition:color .4s;}
+.hero-btn::before{content:'';position:absolute;inset:0;background:var(--gold);transform:translateY(101%);transition:transform .45s cubic-bezier(.77,0,.175,1);}
+.hero-btn:hover::before{transform:translateY(0);}
+.hero-btn:hover{color:var(--white);}
+.hero-btn span{position:relative;z-index:1;}
+.hero-btn-ghost{font-family:'Josefin Sans',sans-serif;font-size:10px;font-weight:300;letter-spacing:.2em;color:var(--text);opacity:.48;border:1px solid var(--border);padding:15px 24px;text-decoration:none;white-space:nowrap;transition:opacity .3s,border-color .3s,color .3s;}
+.hero-btn-ghost:hover{opacity:1;border-color:var(--gold);color:var(--gold);}
+.hero-scroll{position:absolute;bottom:36px;left:56px;font-family:'Josefin Sans',sans-serif;font-size:9px;letter-spacing:.35em;color:var(--text);opacity:.28;text-transform:uppercase;display:flex;align-items:center;gap:13px;animation:fadeUp 1s 1.2s both;}
+.hero-scroll::after{content:'';width:40px;height:1px;background:var(--text);opacity:.4;}
+.marquee-strip{background:var(--gold);padding:12px 0;overflow:hidden;white-space:nowrap;}
+.marquee-inner{display:inline-flex;animation:marquee 22s linear infinite;}
+.marquee-item{font-family:'Tajawal',sans-serif;font-size:12px;font-weight:500;letter-spacing:.1em;color:#fff;padding:0 25px;border-left:1px solid rgba(255,255,255,.22);}
+.marquee-item:first-child{border-left:none;}
+.section-label{font-family:'Josefin Sans',sans-serif;font-size:9px;letter-spacing:.45em;font-weight:300;color:var(--gold);text-transform:uppercase;margin-bottom:44px;display:flex;align-items:center;justify-content:flex-end;gap:16px;}
+.section-label::before{content:'';width:36px;height:1px;background:var(--gold);opacity:.5;}
+.section-divider{width:100%;height:1px;background:linear-gradient(to right,transparent,var(--border),transparent);}
+.features{padding:110px 56px;text-align:right;}
+.features-heading{font-family:'Amiri',serif;font-size:clamp(24px,3.5vw,50px);font-weight:700;line-height:1.4;color:var(--text);margin-bottom:58px;}
+.features-heading em{font-style:italic;color:var(--gold);}
+.features-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border2);border:1px solid var(--border2);}
+.feature-card{padding:50px 40px 44px;background:var(--bg);position:relative;overflow:hidden;transition:background .4s;text-align:right;}
+.feature-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--gold);transform:scaleX(0);transform-origin:right;transition:transform .4s cubic-bezier(.77,0,.175,1);}
+.feature-card:hover::after{transform:scaleX(1);}
+.feature-card:hover{background:rgba(42,80,64,.35);}
+[data-theme="light"] .feature-card:hover{background:rgba(220,210,190,.5);}
+.feature-num{font-family:'Cormorant Garamond',serif;font-size:80px;font-weight:300;color:var(--text);opacity:.04;position:absolute;top:12px;left:20px;line-height:1;pointer-events:none;transition:opacity .4s;}
+.feature-card:hover .feature-num{opacity:.09;}
+.feature-icon-wrap{width:42px;height:42px;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;margin-bottom:25px;margin-right:auto;transition:border-color .3s;}
+.feature-card:hover .feature-icon-wrap{border-color:var(--gold);}
+.feature-title{font-family:'Amiri',serif;font-size:21px;font-weight:700;color:var(--text);margin-bottom:5px;line-height:1.4;}
+.feature-title-en{font-family:'Josefin Sans',sans-serif;font-size:9px;letter-spacing:.2em;font-weight:300;color:var(--gold);text-transform:uppercase;margin-bottom:16px;direction:ltr;text-align:right;}
+.feature-text{font-family:'Tajawal',sans-serif;font-size:14px;font-weight:300;line-height:1.95;color:var(--text-muted);}
+.about{padding:110px 56px;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;direction:rtl;}
+.about-content{text-align:right;}
+.about-title{font-family:'Amiri',serif;font-size:clamp(24px,3.5vw,50px);font-weight:700;line-height:1.44;color:var(--text);margin-bottom:18px;}
+.about-title em{font-style:italic;color:var(--gold);}
+.about-title-en{font-family:'Cormorant Garamond',serif;font-size:17px;font-weight:300;font-style:italic;color:var(--text);opacity:.26;margin-bottom:24px;direction:ltr;text-align:right;}
+.about-line{width:44px;height:1px;background:var(--gold);opacity:.55;margin:24px 0 24px auto;}
+.about-text{font-family:'Tajawal',sans-serif;font-size:15px;font-weight:300;line-height:2;color:var(--text-muted);margin-bottom:14px;}
+.about-tags{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end;margin-top:24px;}
+.about-tag{font-family:'Tajawal',sans-serif;font-size:12px;font-weight:400;color:var(--text);opacity:.5;border:1px solid var(--border);padding:6px 16px;transition:all .3s;}
+.about-tag:hover{opacity:1;border-color:var(--gold);color:var(--gold);}
+.about-visual{position:relative;height:440px;}
+.about-box{position:absolute;border:1px solid var(--border);transition:border-color .5s,background .5s;}
+.about-box-1{inset:0 0 48px 48px;background:var(--surface);}
+.about-box-2{inset:48px 48px 0 0;background:rgba(201,169,110,.06);}
+.about-deco{font-family:'Amiri',serif;font-size:130px;font-weight:700;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);color:var(--text);opacity:.04;white-space:nowrap;pointer-events:none;user-select:none;}
+.about-stat{position:absolute;bottom:64px;right:64px;z-index:2;text-align:right;}
+.about-stat-num{font-family:'Cormorant Garamond',serif;font-size:66px;font-weight:300;color:var(--text);line-height:1;}
+.about-stat-label{font-family:'Tajawal',sans-serif;font-size:12px;font-weight:400;color:var(--gold);margin-top:6px;}
+.portfolio{padding:110px 56px;background:var(--portfolio-bg);color:var(--portfolio-text);transition:background .5s,color .5s;text-align:right;direction:rtl;}
+.portfolio .section-label{color:var(--green-mid);}
+.portfolio .section-label::before{background:var(--green-mid);}
+[data-theme="light"] .portfolio .section-label{color:rgba(240,234,216,.55);}
+[data-theme="light"] .portfolio .section-label::before{background:rgba(240,234,216,.45);}
+.portfolio-title{font-family:'Amiri',serif;font-size:clamp(32px,5vw,62px);font-weight:700;line-height:1.2;color:var(--portfolio-text);margin-bottom:9px;transition:color .5s;}
+.portfolio-title em{font-style:italic;color:#3a6650;}
+[data-theme="light"] .portfolio-title em{color:rgba(240,234,216,.65);}
+.portfolio-title-en{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:300;font-style:italic;color:var(--portfolio-text);opacity:.26;margin-bottom:13px;direction:ltr;text-align:right;transition:color .5s;}
+.portfolio-sub{font-family:'Tajawal',sans-serif;font-size:14px;font-weight:300;line-height:1.95;color:var(--portfolio-text);opacity:.5;max-width:520px;margin-bottom:54px;margin-right:0;margin-left:auto;transition:color .5s;}
+.portfolio-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+.portfolio-card{aspect-ratio:3/4;background:var(--portfolio-card);position:relative;overflow:hidden;cursor:none;transition:transform .4s cubic-bezier(.22,1,.36,1),background .5s;}
+.portfolio-card:hover{transform:translateY(-6px);}
+.portfolio-card:nth-child(2){margin-top:40px;}
+.portfolio-card:nth-child(3){margin-top:-40px;}
+.portfolio-card-inner{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px;}
+.pm{width:100%;flex:1;border:1px solid rgba(240,234,216,.1);display:flex;flex-direction:column;padding:18px;gap:9px;}
+[data-theme="light"] .pm{border-color:rgba(26,61,43,.1);}
+.ml{height:2px;background:rgba(240,234,216,.13);border-radius:1px;}
+[data-theme="light"] .ml{background:rgba(26,61,43,.12);}
+.ml.tk{height:3px;background:rgba(240,234,216,.28);}
+[data-theme="light"] .ml.tk{background:rgba(26,61,43,.28);}
+.ml.ac{background:rgba(201,169,110,.5);width:42%;}
+.mb{height:50px;background:rgba(240,234,216,.04);border-right:2px solid rgba(201,169,110,.35);padding-right:9px;display:flex;flex-direction:column;justify-content:center;gap:5px;}
+[data-theme="light"] .mb{background:rgba(26,61,43,.04);}
+.p-card-label{font-family:'Tajawal',sans-serif;font-size:11px;font-weight:400;color:var(--portfolio-card);opacity:.36;margin-top:11px;text-align:center;transition:color .5s;}
+[data-theme="light"] .p-card-label{color:var(--portfolio-bg);}
+.p-card-overlay{position:absolute;inset:0;background:rgba(201,169,110,.12);opacity:0;transition:opacity .4s;display:flex;align-items:center;justify-content:center;}
+.portfolio-card:hover .p-card-overlay{opacity:1;}
+.overlay-btn{font-family:'Tajawal',sans-serif;font-size:12px;font-weight:500;color:var(--portfolio-card);border:1px solid rgba(240,234,216,.38);padding:10px 22px;}
+[data-theme="light"] .overlay-btn{color:var(--portfolio-bg);border-color:rgba(26,61,43,.35);}
+.contact{padding:120px 56px;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;direction:rtl;}
+.contact-title{font-family:'Amiri',serif;font-size:clamp(24px,3.5vw,50px);font-weight:700;line-height:1.44;color:var(--text);margin-bottom:11px;}
+.contact-title em{font-style:italic;color:var(--gold);}
+.contact-title-en{font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:300;font-style:italic;color:var(--text);opacity:.26;margin-bottom:20px;direction:ltr;text-align:right;}
+.contact-text{font-family:'Tajawal',sans-serif;font-size:15px;font-weight:300;line-height:2;color:var(--text-muted);margin-bottom:38px;}
+.contact-channels{display:flex;flex-direction:column;gap:12px;}
+.contact-channel{display:flex;align-items:center;gap:15px;padding:16px 22px;border:1px solid var(--border);text-decoration:none;transition:all .3s;position:relative;overflow:hidden;direction:rtl;}
+.contact-channel::after{content:'';position:absolute;right:0;top:0;bottom:0;width:2px;background:var(--gold);transform:scaleY(0);transition:transform .3s;}
+.contact-channel:hover{background:var(--surface);}
+.contact-channel:hover::after{transform:scaleY(1);}
+.ch-icon{width:36px;height:36px;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--text);opacity:.5;flex-shrink:0;transition:border-color .3s,opacity .3s;}
+.contact-channel:hover .ch-icon{border-color:var(--gold);opacity:1;}
+.ch-name{font-family:'Tajawal',sans-serif;font-size:14px;font-weight:500;color:var(--text);display:block;margin-bottom:2px;}
+.ch-handle{font-family:'Tajawal',sans-serif;font-size:12px;font-weight:300;color:var(--text-muted);direction:ltr;}
+.ch-arrow{color:var(--text);opacity:.28;margin-right:auto;font-size:17px;transition:opacity .3s,transform .3s;}
+.contact-channel:hover .ch-arrow{opacity:.7;transform:translateX(-4px);}
+.contact-right{text-align:left;}
+.contact-deco{font-family:'Amiri',serif;font-size:clamp(80px,12vw,168px);font-weight:700;color:var(--text);opacity:.04;line-height:1;user-select:none;}
+.contact-tagline{font-family:'Cormorant Garamond',serif;font-size:19px;font-style:italic;color:var(--gold);opacity:.6;margin-top:-9px;}
+footer{padding:33px 56px;border-top:1px solid var(--border2);display:flex;align-items:center;justify-content:space-between;direction:rtl;transition:border-color .5s;}
+.footer-logo{font-family:'Amiri',serif;font-size:22px;font-weight:700;color:var(--text);opacity:.34;}
+.footer-copy{font-family:'Tajawal',sans-serif;font-size:12px;font-weight:300;color:var(--text-muted);}
+.footer-en{font-family:'Josefin Sans',sans-serif;font-size:9px;letter-spacing:.2em;font-weight:300;color:var(--text);opacity:.2;direction:ltr;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(28px);}to{opacity:1;transform:translateY(0);}}
+@keyframes marquee{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+@media(max-width:960px){
+  nav{padding:13px 18px;} .nav-center{display:none;}
+  .hero{padding:106px 18px 58px;}
+  .features{padding:68px 18px;} .features-grid{grid-template-columns:1fr;}
+  .about{padding:68px 18px;grid-template-columns:1fr;gap:34px;} .about-visual{height:220px;}
+  .portfolio{padding:68px 18px;} .portfolio-grid{grid-template-columns:1fr;} .portfolio-card:nth-child(n){margin-top:0;}
+  .contact{padding:68px 18px;grid-template-columns:1fr;} .contact-right{display:none;}
+  footer{padding:20px 18px;flex-direction:column;gap:8px;text-align:center;direction:ltr;}
+  .section-label{justify-content:flex-start;} .section-label::before{display:none;}
+  .section-label::after{content:'';width:26px;height:1px;background:var(--gold);opacity:.5;}
+}
+@media(max-width:560px){
+  .hero-title-ar{font-size:clamp(24px,7.5vw,42px);} .hero-sub{font-size:14px;}
+  .hero-actions{flex-direction:column;align-items:flex-end;}
+}
+</style>
+</head>
+<body>
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+<nav>
+  <a href="#" class="nav-logo">
+    <span class="nav-logo-ar">تمكين</span>
+    <span class="nav-logo-en">TAMKIN</span>
+  </a>
+  <ul class="nav-center">
+    <li><a href="#features">خدماتنا</a></li>
+    <li><a href="#about">عن تمكين</a></li>
+    <li><a href="#portfolio">أعمالنا</a></li>
+    <li><a href="#contact">تواصل</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="theme-toggle" id="themeToggle" aria-label="تبديل المظهر">
+      <div class="toggle-thumb" id="toggleThumb"><span id="themeIcon">🌙</span></div>
+    </button>
+    <a href="#contact" class="nav-cta">ابدأ الآن</a>
+  </div>
+</nav>
+<section class="hero" id="hero">
+  <div class="hero-watermark">تمكين</div>
+  <p class="hero-eyebrow">Resume Engineering Studio</p>
+  <h1 class="hero-title-ar"><em>تمكين:</em> طريقك للمقابلة الوظيفية<br>يبدأ من هنا</h1>
+  <p class="hero-title-en">TAMKIN: Master the ATS, Land the Interview.</p>
+  <p class="hero-sub">نصمم سيرتك الذاتية بذكاء تقني يضمن عبورك لأنظمة الـ ATS وإبراز قوتك المهنية.</p>
+  <div class="hero-actions">
+    <a href="#contact" class="hero-btn"><span>احصل على سيرتك الآن</span></a>
+    <a href="#portfolio" class="hero-btn-ghost">GET YOUR RESUME NOW</a>
+  </div>
+  <div class="hero-scroll">Scroll to explore</div>
+</section>
+<div class="marquee-strip">
+  <div class="marquee-inner">
+    <span class="marquee-item">متوافق مع ATS</span><span class="marquee-item">دقة تقنية</span><span class="marquee-item">تخصص CS &amp; IT</span><span class="marquee-item">تصميم احترافي</span><span class="marquee-item">تمكين</span><span class="marquee-item">ATS Optimized</span><span class="marquee-item">Technical Precision</span><span class="marquee-item">Academic Excellence</span><span class="marquee-item">متوافق مع ATS</span><span class="marquee-item">دقة تقنية</span><span class="marquee-item">تخصص CS &amp; IT</span><span class="marquee-item">تصميم احترافي</span><span class="marquee-item">تمكين</span><span class="marquee-item">ATS Optimized</span><span class="marquee-item">Technical Precision</span><span class="marquee-item">Academic Excellence</span>
+  </div>
+</div>
+<section class="features" id="features">
+  <p class="section-label sr">Our Services</p>
+  <h2 class="features-heading sr d1">خدماتنا المتخصصة<br><em>لسيرتك الذاتية</em></h2>
+  <div class="features-grid">
+    <div class="feature-card sr d1">
+      <span class="feature-num">01</span>
+      <div class="feature-icon-wrap">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="1"/><line x1="7" y1="9" x2="17" y2="9"/><line x1="7" y1="13" x2="17" y2="13"/><line x1="7" y1="17" x2="13" y2="17"/></svg>
+      </div>
+      <h3 class="feature-title">تنسيق متوافق مع ATS</h3>
+      <p class="feature-title-en">ATS-Optimized Formatting</p>
+      <p class="feature-text">تخطيطات دقيقة مصممة لتكون قابلة للقراءة 100% من قِبَل أنظمة تتبع المتقدمين الآلية. كل عنصر موضوع بنية خوارزمية واضحة.</p>
+    </div>
+    <div class="feature-card sr d2">
+      <span class="feature-num">02</span>
+      <div class="feature-icon-wrap">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.4"><polyline points="4,17 9,12 13,16 20,8"/><circle cx="9" cy="12" r="1.5" fill="var(--gold)"/><circle cx="13" cy="16" r="1.5" fill="var(--gold)"/><circle cx="20" cy="8" r="1.5" fill="var(--gold)"/></svg>
+      </div>
+      <h3 class="feature-title">دقة تقنية متخصصة</h3>
+      <p class="feature-title-en">Technical Precision</p>
+      <p class="feature-text">متخصصون في ملفات CS وIT — نتحدث لغتك ونعرف كيف نعرض مشاريعك ومهاراتك التقنية وإنجازاتك الرقمية بأفضل صورة.</p>
+    </div>
+    <div class="feature-card sr d3">
+      <span class="feature-num">03</span>
+      <div class="feature-icon-wrap">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.4"><path d="M12 2L21 7V13C21 18 12 22 12 22C12 22 3 18 3 13V7Z"/><polyline points="9,12 11,14 15,10"/></svg>
+      </div>
+      <h3 class="feature-title">التميز الأكاديمي</h3>
+      <p class="feature-title-en">Academic Excellence</p>
+      <p class="feature-text">تخطيطات منظمة باحترافية لأصحاب الدرجات المزدوجة والشهادات المتعددة. مؤهلاتك معروضة بسلطة واضحة وأناقة مرتبة.</p>
+    </div>
+  </div>
+</section>
+<div class="section-divider"></div>
+<section class="about" id="about">
+  <div class="about-visual sr">
+    <div class="about-box about-box-1"></div>
+    <div class="about-box about-box-2"></div>
+    <div class="about-deco">تمكين</div>
+    <div class="about-stat">
+      <div class="about-stat-num">100%</div>
+      <div class="about-stat-label">توافق مع ATS</div>
+    </div>
+  </div>
+  <div class="about-content sr d2">
+    <p class="section-label">لماذا تمكين؟</p>
+    <h2 class="about-title">سيرتك الذاتية<br><em>أداة دقيقة،</em><br>لا مجرد وثيقة.</h2>
+    <p class="about-title-en">Your resume is a precision instrument, not a document.</p>
+    <div class="about-line"></div>
+    <p class="about-text">في سوق تنافسي، السيرة الذاتية النظيفة والمبنية على البيانات هي أقوى أدواتك. نركز على الوضوح والتأثير والدقة التقنية لضمان تميزك من أول فلترة آلية حتى القرار الإنساني الأخير.</p>
+    <p class="about-text">كل كلمة تؤدي دورها. كل قسم يحمل ثقلاً استراتيجياً. كل خيار تنسيق مصنوع مع مراعاة المنصب المستهدف.</p>
+    <div class="about-tags">
+      <span class="about-tag">وضوح</span>
+      <span class="about-tag">تأثير</span>
+      <span class="about-tag">دقة</span>
+      <span class="about-tag">استراتيجية</span>
+      <span class="about-tag">CS &amp; IT</span>
+    </div>
+  </div>
+</section>
+<div class="section-divider"></div>
+<section class="portfolio" id="portfolio">
+  <p class="section-label sr">Our Work</p>
+  <h2 class="portfolio-title sr d1"><em>نتائج</em> مُثبتة.</h2>
+  <p class="portfolio-title-en sr d1">Proven Results.</p>
+  <p class="portfolio-sub sr d2">استعرض تصاميمنا النظيفة والاحترافية التي ساعدت المرشحين على التألق — من أول طلب حتى العرض النهائي.</p>
+  <div class="portfolio-grid">
+    <div class="portfolio-card sr d1">
+      <div class="portfolio-card-inner">
+        <div class="pm">
+          <div class="ml tk" style="width:55%;"></div><div class="ml ac"></div>
+          <div style="height:1px;background:rgba(240,234,216,.07);margin:5px 0;"></div>
+          <div class="mb"><div class="ml" style="width:70%;height:1px;"></div><div class="ml" style="width:85%;height:1px;"></div></div>
+          <div class="mb"><div class="ml" style="width:62%;height:1px;"></div><div class="ml" style="width:78%;height:1px;"></div></div>
+          <div style="height:1px;background:rgba(240,234,216,.07);margin:5px 0;"></div>
+          <div class="ml ac"></div><div class="ml" style="width:80%;"></div><div class="ml" style="width:65%;"></div>
+        </div>
+        <span class="p-card-label">مهندس برمجيات — Software Engineer</span>
+      </div>
+      <div class="p-card-overlay"><span class="overlay-btn">عرض النموذج</span></div>
+    </div>
+    <div class="portfolio-card sr d2">
+      <div class="portfolio-card-inner">
+        <div class="pm">
+          <div style="display:flex;gap:9px;margin-bottom:9px;">
+            <div style="width:42px;height:42px;border-radius:50%;background:rgba(240,234,216,.08);border:1px solid rgba(240,234,216,.1);flex-shrink:0;"></div>
+            <div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:5px;">
+              <div class="ml tk" style="width:50%;"></div><div class="ml ac" style="width:32%;"></div>
+            </div>
+          </div>
+          <div style="display:flex;gap:5px;margin:6px 0;">
+            <div style="flex:1;height:25px;background:rgba(240,234,216,.05);border:1px solid rgba(240,234,216,.08);"></div>
+            <div style="flex:1;height:25px;background:rgba(240,234,216,.05);border:1px solid rgba(240,234,216,.08);"></div>
+          </div>
+          <div class="ml ac"></div>
+          <div class="mb"><div class="ml" style="width:75%;height:1px;"></div><div class="ml" style="width:90%;height:1px;"></div></div>
+          <div class="mb"><div class="ml" style="width:60%;height:1px;"></div><div class="ml" style="width:80%;height:1px;"></div></div>
+        </div>
+        <span class="p-card-label">درجة مزدوجة — Dual Degree</span>
+      </div>
+      <div class="p-card-overlay"><span class="overlay-btn">عرض النموذج</span></div>
+    </div>
+    <div class="portfolio-card sr d3">
+      <div class="portfolio-card-inner">
+        <div class="pm">
+          <div class="ml tk" style="width:60%;"></div><div class="ml ac"></div>
+          <div style="height:1px;background:rgba(240,234,216,.07);margin:5px 0;"></div>
+          <div class="ml ac" style="margin-bottom:5px;"></div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-bottom:8px;">
+            <div style="height:17px;background:rgba(240,234,216,.06);border:1px solid rgba(240,234,216,.08);"></div>
+            <div style="height:17px;background:rgba(240,234,216,.06);border:1px solid rgba(240,234,216,.08);"></div>
+            <div style="height:17px;background:rgba(240,234,216,.06);border:1px solid rgba(240,234,216,.08);"></div>
+            <div style="height:17px;background:rgba(240,234,216,.06);border:1px solid rgba(240,234,216,.08);"></div>
+          </div>
+          <div class="mb"><div class="ml" style="width:80%;height:1px;"></div><div class="ml" style="width:65%;height:1px;"></div></div>
+          <div class="ml" style="width:70%;"></div>
+        </div>
+        <span class="p-card-label">متخصص شهادات IT</span>
+      </div>
+      <div class="p-card-overlay"><span class="overlay-btn">عرض النموذج</span></div>
+    </div>
+  </div>
+</section>
+<section class="contact" id="contact">
+  <div>
+    <p class="section-label sr">Get In Touch</p>
+    <h2 class="contact-title sr d1">مستعد لخطوتك<br><em>المهنية القادمة؟</em></h2>
+    <p class="contact-title-en sr d1">Ready for your next career move?</p>
+    <p class="contact-text sr d2">أرسل لنا رسالة مباشرة لنبدأ في بناء مستقبلك المهني اليوم. سنصمم سيرة ذاتية لا تبهر البشر فحسب — بل تتحدث لغة الآلات أيضاً.</p>
+    <div class="contact-channels sr d3">
+      <a href="#" class="contact-channel">
+        <div class="ch-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></svg></div>
+        <div><span class="ch-name">إنستقرام</span><span class="ch-handle">@tamkin.resume</span></div>
+        <span class="ch-arrow">←</span>
+      </a>
+      <a href="#" class="contact-channel">
+        <div class="ch-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></div>
+        <div><span class="ch-name">واتساب</span><span class="ch-handle">راسلنا مباشرة للبدء</span></div>
+        <span class="ch-arrow">←</span>
+      </a>
+      <a href="#" class="contact-channel">
+        <div class="ch-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+        <div><span class="ch-name">البريد الإلكتروني</span><span class="ch-handle">hello@tamkin.resume</span></div>
+        <span class="ch-arrow">←</span>
+      </a>
+    </div>
+  </div>
+  <div class="contact-right sr d2">
+    <div class="contact-deco">تمكين</div>
+    <p class="contact-tagline">مستقبلك، مُهَنْدَس بدقة.</p>
+  </div>
+</section>
+<footer>
+  <span class="footer-logo">تمكين</span>
+  <span class="footer-copy">© ٢٠٢٥ تمكين لهندسة السيرة الذاتية. جميع الحقوق محفوظة.</span>
+  <span class="footer-en">TAMKIN — Resume Engineering</span>
+</footer>
+<script>
+const cur=document.getElementById('cursor'),ring=document.getElementById('cursorRing');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;});
+(function tick(){cur.style.left=mx+'px';cur.style.top=my+'px';rx+=(mx-rx)*.12;ry+=(my-ry)*.12;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(tick);})();
+document.querySelectorAll('a,button').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{cur.style.width='16px';cur.style.height='16px';ring.style.width='52px';ring.style.height='52px';});
+  el.addEventListener('mouseleave',()=>{cur.style.width='8px';cur.style.height='8px';ring.style.width='36px';ring.style.height='36px';});
+});
+const html=document.documentElement,toggleBtn=document.getElementById('themeToggle'),themeIcon=document.getElementById('themeIcon');
+let isDark=true;
+toggleBtn.addEventListener('click',()=>{isDark=!isDark;html.setAttribute('data-theme',isDark?'dark':'light');themeIcon.textContent=isDark?'🌙':'☀️';});
+const srEls=document.querySelectorAll('.sr');
+const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target);}});},{threshold:.1,rootMargin:'0px 0px -40px 0px'});
+srEls.forEach(el=>obs.observe(el));
+const wm=document.querySelector('.hero-watermark');
+window.addEventListener('scroll',()=>{if(wm)wm.style.transform=`translateY(calc(-50% + ${window.scrollY*.22}px))`;},{passive:true});
+</script>
+</body>
+</html>
